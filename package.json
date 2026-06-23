@@ -1,0 +1,17 @@
+{
+  "name": "poc-qa-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PoC: AI-assisted test lifecycle (front door generation + back door heal/triage), QA-gated.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "stage": "node scripts/stage.mjs",
+    "generate": "node scripts/generate.mjs",
+    "triage": "node scripts/triage.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

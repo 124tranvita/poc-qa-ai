@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RCA card",
+  "type": "object",
+  "required": ["test", "run", "classification", "rootCause", "action", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "test": { "type": "string", "description": "Test title or file that failed" },
+    "run": { "type": "string", "description": "Run id / timestamp" },
+    "classification": {
+      "enum": ["BUG", "FLAKE", "LOCATOR_DRIFT", "ENV_ISSUE", "SPEC_MISMATCH"]
+    },
+    "rootCause": {
+      "type": "object",
+      "required": ["observed", "expected", "hypothesis"],
+      "additionalProperties": false,
+      "properties": {
+        "observed": { "type": "string" },
+        "expected": { "type": "string" },
+        "hypothesis": { "type": "string" }
+      }
+    },
+    "action": { "enum": ["HEAL", "BUG_TICKET", "FLAKE", "SPEC_MISMATCH", "NONE"] },
+    "heal": {
+      "type": "object",
+      "description": "Present only when action === HEAL. Locator change only — never assertions.",
+      "required": ["oldLocator", "newLocator"],
+      "additionalProperties": false,
+      "properties": {
+        "oldLocator": { "type": "string" },
+        "newLocator": { "type": "string" }
+      }
+    },
+    "artifacts": { "type": "array", "items": { "type": "string" } }
+  }
+}

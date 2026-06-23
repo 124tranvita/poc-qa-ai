@@ -1,0 +1,6 @@
+# Human gate (management goal: QA engineer is the gatekeeper).
+# Every change to a committed test or an input spec requires QA review/approval.
+# With branch protection on `main` + required code-owner review, no AI-authored
+# branch — generated test, heal, or spec update — can merge without a QA engineer.
+/tests/e2e/    @qa-team
+/tests/specs/  @qa-team

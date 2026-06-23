@@ -1,0 +1,9 @@
+{
+  "//": "Playwright MCP server for Claude Code. Included for the rollout's direct-execution / exploratory track (Phase 2). Not exercised by this PoC, which focuses on the front door + back door. Register with: claude mcp add playwright -- npx @playwright/mcp@latest --headless --isolated",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless", "--isolated"]
+    }
+  }
+}
