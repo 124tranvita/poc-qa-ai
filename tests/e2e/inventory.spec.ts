@@ -21,7 +21,7 @@ test.describe('Acme Inventory', () => {
 
     // AC-3: adding a non-empty item appends it to the list
     await page.getByTestId('new-item-input').fill('Widget');
-    await page.getByTestId('add-item-btn').click();
+    await page.getByTestId('add-item-button').click();
 
     // AC-3
     await expect(page.getByTestId('item-list')).toContainText('Widget');
@@ -55,7 +55,7 @@ test.describe('Acme Inventory', () => {
     await expect(page.getByTestId('app-view')).toBeVisible();
 
     await page.getByTestId('new-item-input').fill('');
-    await page.getByTestId('add-item-btn').click();
+    await page.getByTestId('add-item-button').click();
 
     // AC-5  (QA review fix: assert on list ITEMS, not the always-present <ul> container)
     await expect(page.getByTestId('item-list').locator('li')).toHaveCount(0);

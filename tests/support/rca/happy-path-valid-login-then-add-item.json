@@ -1,0 +1,22 @@
+{
+  "id": "rca-inventory-happy-path-001",
+  "test": "tests/e2e/inventory.spec.ts",
+  "testCase": "happy path: valid login then add item",
+  "classification": "LOCATOR_DRIFT",
+  "action": "HEAL",
+  "summary": "Button data-testid changed from 'add-item-btn' to 'add-item-button' in app/index.html; the spec and test still reference the old identifier.",
+  "evidence": {
+    "failingLocator": "getByTestId('add-item-btn')",
+    "appSource": "app/index.html line ~39: <button data-testid=\"add-item-button\">Add item</button>",
+    "specLocator": "tests/specs/inventory.md stable-locators list: 'add-item-btn'"
+  },
+  "heal": {
+    "oldLocator": "getByTestId('add-item-btn')",
+    "newLocator": "getByTestId('add-item-button')"
+  },
+  "run": "local-2026-06-23T10:27:52.292Z",
+  "artifacts": [
+    "playwright-report/",
+    "test-results/"
+  ]
+}
